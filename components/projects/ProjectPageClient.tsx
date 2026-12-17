@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import { ArrowLeft, Github, Globe } from "lucide-react";
 import Link from "next/link";
 import { motion } from "framer-motion";
@@ -9,6 +9,7 @@ import MarkdownImage from "@/components/blog/MarkdownImage";
 import { Reveal, Stagger, RevealItem } from "@/components/motion/Reveal";
 import { ParallaxMedia } from "@/components/motion/ScrollMotion";
 import MarkdownErrorBoundary from "@/components/MarkdownErrorBoundary";
+import ImageLightbox from "@/components/projects/ImageLightbox";
 import { Database } from "@/types/supabase";
 
 type Project = Database["public"]["Tables"]["projects"]["Row"] & {
@@ -25,6 +26,11 @@ export default function ProjectPageClient({ project }: ProjectPageClientProps) {
     project.project_images?.sort((a, b) => a.order_index - b.order_index) || [];
   const heroImage = images.length > 0 ? images[0].image_url : null;
   const galleryImages = images.length > 1 ? images.slice(1) : [];
+  const lightboxImages = galleryImages.map((img, idx) => ({
+    src: img.image_url,
+    alt: img.alt_text || `${project.title} screenshot ${idx + 1}`,
+  }));
+  const [viewerIndex, setViewerIndex] = useState<number | null>(null);
 
   return (
     <div className="min-h-screen pb-24">
@@ -143,30 +149,41 @@ export default function ProjectPageClient({ project }: ProjectPageClientProps) {
               >
                 Gallery
               </motion.h2>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {/* Masonry: every image keeps its own shape, nothing is cropped
+                  except very tall full-page shots, which the viewer shows whole */}
+              <div className="columns-1 sm:columns-2 gap-4">
                 {galleryImages.map((img, idx) => (
-                  <motion.div
+                  <motion.button
+                    type="button"
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.1 * idx, ease: "easeInOut" }}
-                    viewport={{ amount: 0.2, once: true }}
-                    key={idx}
-                    // className=" overflow-hidden shadow-sm group"
+                    transition={{ delay: 0.05 * (idx % 4), ease: "easeOut" }}
+                    viewport={{ amount: 0.15, once: true }}
+                    key={img.id}
+                    onClick={() => setViewerIndex(idx)}
+                    aria-label={`Open ${lightboxImages[idx].alt}`}
+                    className="group relative mb-4 block w-full break-inside-avoid overflow-hidden rounded-xl border border-border bg-muted cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
-                    <ParallaxMedia className="rounded-xl">
-                      <img
-                        src={img.image_url}
-                        alt={img.alt_text || `Project image ${idx + 2}`}
-                        className="w-full rounded-xl h-auto object-cover"
-                      />
-                    </ParallaxMedia>
-                  </motion.div>
+                    <img
+                      src={img.image_url}
+                      alt={lightboxImages[idx].alt}
+                      loading="lazy"
+                      className="block w-full h-auto max-h-[40rem] object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                    />
+                    <span className="pointer-events-none absolute inset-0 bg-black/0 transition-colors duration-300 group-hover:bg-black/10" />
+                  </motion.button>
                 ))}
               </div>
             </div>
           )}
         </div>
       </div>
+
+      <ImageLightbox
+        images={lightboxImages}
+        index={viewerIndex}
+        onIndexChange={setViewerIndex}
+      />
     </div>
   );
 }
