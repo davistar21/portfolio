@@ -43,3 +43,5 @@ next-env.d.ts
 
 
 *.m.md
+# Project screenshots (local only)
+/project-images/
