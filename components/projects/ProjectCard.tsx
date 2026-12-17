@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { Database } from "@/types/supabase";
 import { cn } from "@/lib/utils";
+import { ParallaxMedia } from "@/components/motion/ScrollMotion";
 
 type Project = Database["public"]["Tables"]["projects"]["Row"] & {
   project_images?: Database["public"]["Tables"]["project_images"]["Row"][];
@@ -30,11 +31,13 @@ const ProjectCard = ({ project, className, clamped }: ProjectCardProps) => {
       >
         <div className="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors z-10" />
         {project.image_url ? (
-          <img
-            src={project.image_url}
-            alt={project.title}
-            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
-          />
+          <ParallaxMedia className="h-full w-full" strength={24} depth={40}>
+            <img
+              src={project.image_url}
+              alt={project.title}
+              className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
+            />
+          </ParallaxMedia>
         ) : (
           <div className="h-full w-full bg-muted flex items-center justify-center text-muted-foreground">
             No Image

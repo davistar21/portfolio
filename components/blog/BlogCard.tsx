@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ParallaxMedia } from "@/components/motion/ScrollMotion";
 import { motion } from "framer-motion";
 import { Clock, Calendar, ArrowRight } from "lucide-react";
 import { Database } from "@/types/supabase";
@@ -24,7 +25,7 @@ export default function BlogCard({ post, className = "" }: BlogCardProps) {
       layout
       className={`group relative overflow-hidden rounded-2xl bg-card border border-border shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col h-full ${className}`}
     >
-      <Link href={`/blog/${post.slug}`} className="absolute inset-0 z-10">
+      <Link href={`/writing/${post.slug}`} className="absolute inset-0 z-10">
         <span className="sr-only">Read {post.title}</span>
       </Link>
 
@@ -32,11 +33,13 @@ export default function BlogCard({ post, className = "" }: BlogCardProps) {
           For now, standardized cover image or gradient fallback */}
       {thumbnail ? (
         <div className="relative h-48 w-full overflow-hidden">
-          <img
-            src={thumbnail}
-            alt={post.title}
-            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
-          />
+          <ParallaxMedia className="h-full w-full" strength={24} depth={40}>
+            <img
+              src={thumbnail}
+              alt={post.title}
+              className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
+            />
+          </ParallaxMedia>
           <div className="absolute inset-0 bg-gradient-to-t from-background/90 to-transparent opacity-60" />
         </div>
       ) : (

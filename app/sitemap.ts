@@ -1,56 +1,54 @@
 import { supabase } from "@/lib/supabase";
 import { MetadataRoute } from "next";
+import { SITE_URL } from "@/lib/site";
+
+export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = "https://eyitayobembe.vercel.app";
+  const now = new Date().toISOString();
 
-  // 1. Static Routes
-  const staticRoutes = [
-    "",
-    "/projects",
-    "/blog",
-    // "/about", // If you have a separate about page
-    // "/contact", // If you have a separate contact page
-  ].map((route) => ({
-    url: `${baseUrl}${route}`,
-    lastModified: new Date().toISOString(),
-    changeFrequency: "monthly" as const,
-    priority: route === "" ? 1 : 0.8,
+  // 1. Static routes
+  const staticRoutes: MetadataRoute.Sitemap = [
+    { path: "", priority: 1 },
+    { path: "/about", priority: 0.9 },
+    { path: "/projects", priority: 0.9 },
+    { path: "/writing", priority: 0.8 },
+  ].map(({ path, priority }) => ({
+    url: `${SITE_URL}${path}`,
+    lastModified: now,
+    changeFrequency: "monthly",
+    priority,
   }));
 
-  // 2. Fetch Blog Posts
+  // 2. Published posts
   const { data: posts } = await supabase
     .from("blog_posts")
-    .select("slug, published_at")
+    .select("slug, published_at, updated_at")
     .eq("is_active", true)
     .not("published_at", "is", null);
 
-  const blogRoutes =
-    posts?.map((post) => ({
-      url: `${baseUrl}/blog/${post.slug}`,
-      lastModified: post.published_at || new Date().toISOString(),
-      changeFrequency: "weekly" as const,
+  const postRoutes: MetadataRoute.Sitemap = (posts ?? [])
+    .filter((post) => post.slug)
+    .map((post) => ({
+      url: `${SITE_URL}/writing/${post.slug}`,
+      lastModified: post.updated_at || post.published_at || now,
+      changeFrequency: "monthly",
       priority: 0.7,
-    })) || [];
+    }));
 
-  // 3. Fetch Projects
+  // 3. All projects
   const { data: projects } = await supabase
     .from("projects")
-    .select("slug, updated_at") // Ensure 'updated_at' exists or use created_at
-    .eq("is_featured", true); // Or fetch all? Usually all public projects.
+    .select("slug, updated_at, created_at");
 
-  // Fetch ALL projects for sitemap, not just featured
-  const { data: allProjects } = await supabase
-    .from("projects")
-    .select("slug, created_at"); // Fallback to created_at if updated_at missing?
-
-  const projectRoutes =
-    allProjects?.map((project) => ({
-      url: `${baseUrl}/projects/${project.slug}`,
-      lastModified: project.created_at || new Date().toISOString(),
-      changeFrequency: "monthly" as const,
+  const projectRoutes: MetadataRoute.Sitemap = (projects ?? [])
+    .filter((project) => project.slug)
+    .map((project) => ({
+      url: `${SITE_URL}/projects/${project.slug}`,
+      lastModified: project.updated_at || project.created_at || now,
+      changeFrequency: "monthly",
       priority: 0.7,
-    })) || [];
+    }));
 
-  return [...staticRoutes, ...blogRoutes, ...projectRoutes];
+  return [...staticRoutes, ...projectRoutes, ...postRoutes];
 }

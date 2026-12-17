@@ -11,6 +11,8 @@ const nextConfig: NextConfig = {
         destination: "/resume.pdf",
         permanent: false,
       },
+      { source: "/blog", destination: "/writing", permanent: true },
+      { source: "/blog/:slug", destination: "/writing/:slug", permanent: true },
     ];
   },
 };

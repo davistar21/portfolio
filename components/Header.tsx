@@ -13,7 +13,7 @@ const links = [
   { name: "Home", href: "/" },
   { name: "About", href: "/about" },
   { name: "Projects", href: "/projects" },
-  { name: "Blog", href: "/blog" },
+  { name: "Writing", href: "/writing" },
   {
     name: "Resume",
     href: "/resume",
@@ -189,8 +189,8 @@ export default function Header() {
             </nav>
 
             {/* Background Decoration for Menu */}
-            <div className="absolute top-1/2 left-0 -translate-y-1/2 w-96 h-96 bg-indigo-600/10 rounded-full blur-3xl pointer-events-none" />
-            <div className="absolute top-2/3 left-2/3 -translate-y-1/2 w-72 h-72 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
+            <div className="absolute top-1/2 left-0 -translate-y-1/2 w-96 h-96 bg-foreground/[0.04] rounded-full blur-3xl pointer-events-none" />
+            <div className="absolute top-2/3 left-2/3 -translate-y-1/2 w-72 h-72 bg-foreground/[0.03] rounded-full blur-3xl pointer-events-none" />
           </motion.div>
         )}
       </AnimatePresence>

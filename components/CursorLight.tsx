@@ -16,7 +16,7 @@ interface CursorLightProps {
 }
 
 export function CursorLight({
-  color = "rgba(138, 43, 226, 0.15)",
+  color = "rgba(173, 173, 162, 0.08)",
   size = 300,
   intensity = 1,
 }: CursorLightProps) {

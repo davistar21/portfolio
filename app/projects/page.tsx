@@ -1,7 +1,16 @@
 import React from "react";
+import type { Metadata } from "next";
+import { Reveal } from "@/components/motion/Reveal";
 import Projects from "@/components/projects/Projects";
 import { supabase } from "@/lib/supabase";
 import { Database } from "@/types/supabase";
+
+export const metadata: Metadata = {
+  title: "Projects",
+  description:
+    "Software projects by Eyitayo Obembe: full-stack web apps, AI tools and hackathon builds, with write-ups, live links and source code.",
+  alternates: { canonical: "/projects" },
+};
 
 export const revalidate = 60; // ISR: Revalidate every 60 seconds
 
@@ -38,12 +47,12 @@ export default async function ProjectsPage() {
   return (
     <div className="container px-4 py-14 min-h-screen">
       <div className="mb-12">
-        <h1 className="text-4xl md:text-5xl font-bold pb-4 bg-clip-text text-transparent bg-gradient-to-br from-primary to-secondary">
+        <Reveal as="h1" kind="blur" className="text-4xl md:text-5xl font-bold pb-4 bg-clip-text text-transparent bg-gradient-to-br from-primary to-secondary">
           Projects
-        </h1>
-        <p className="text-lg text-muted-foreground max-w-2xl">
+        </Reveal>
+        <Reveal as="p" delay={0.12} className="text-lg text-muted-foreground max-w-2xl">
           A collection of my work, experiments, and side projects.
-        </p>
+        </Reveal>
       </div>
 
       <Projects initialProjects={projects} />
