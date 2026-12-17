@@ -6,6 +6,8 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import ReactMarkdown from "react-markdown";
 import MarkdownImage from "@/components/blog/MarkdownImage";
+import { Reveal, Stagger, RevealItem } from "@/components/motion/Reveal";
+import { ParallaxMedia } from "@/components/motion/ScrollMotion";
 import MarkdownErrorBoundary from "@/components/MarkdownErrorBoundary";
 import { Database } from "@/types/supabase";
 
@@ -30,55 +32,61 @@ export default function ProjectPageClient({ project }: ProjectPageClientProps) {
       <div className="relative h-[50vh] md:h-[60vh] w-full bg-muted overflow-hidden rounded-lg">
         {heroImage && (
           <motion.div
-            initial={{ scale: 1.1 }}
-            animate={{ scale: 1 }}
+            initial={{ scale: 1.1, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
             transition={{ duration: 0.8 }}
             className="w-full h-full"
           >
-            <img
-              src={heroImage}
-              alt={project.title}
-              className="w-full h-full object-cover"
-            />
+            <ParallaxMedia className="w-full h-full" strength={60} depth={80}>
+              <img
+                src={heroImage}
+                alt={project.title}
+                className="w-full h-full object-cover"
+              />
+            </ParallaxMedia>
             <div className="absolute inset-0 bg-black/40" />
           </motion.div>
         )}
 
         <div className="absolute top-24 left-0 w-full px-4 md:px-12 container mx-auto z-10">
-          <Link
-            href="/projects"
-            className="inline-flex items-center gap-2 text-white/80 hover:text-white mb-6 transition-colors bg-black/20 p-2 rounded-full backdrop-blur-sm"
-          >
-            <ArrowLeft className="w-4 h-4" /> Back to Projects
-          </Link>
+          <Reveal kind="right" delay={0.2}>
+            <Link
+              href="/projects"
+              className="inline-flex items-center gap-2 text-white/80 hover:text-white mb-6 transition-colors bg-black/20 p-2 rounded-full backdrop-blur-sm"
+            >
+              <ArrowLeft className="w-4 h-4" /> Back to Projects
+            </Link>
+          </Reveal>
         </div>
 
-        <div className="absolute bottom-0 left-0 w-full p-6 md:p-12 bg-gradient-to-t from-background to-transparent pt-32">
+        <div className="absolute bottom-0 left-0 w-full p-6 md:p-12 bg-gradient-to-t from-black/85 via-black/40 to-transparent pt-32">
           <div className="container mx-auto max-w-4xl">
             <motion.h1
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              className="text-4xl md:text-6xl font-bold mb-4 text-primary drop-shadow-md"
+              className="text-4xl md:text-6xl font-bold mb-4 text-white drop-shadow-md"
             >
               {project.title}
             </motion.h1>
-            <div className="flex flex-wrap gap-2 mb-6">
+            <Stagger className="flex flex-wrap gap-2 mb-6" delay={0.25} gap={0.05}>
               {project.tags?.map((tag) => (
-                <span
+                <RevealItem
+                  as="span"
+                  kind="scale"
                   key={tag}
-                  className="px-3 py-1 bg-primary/20 text-primary rounded-full text-sm font-medium border border-primary/20 backdrop-blur-sm"
+                  className="px-3 py-1 bg-white/15 text-white rounded-full text-sm font-medium border border-white/25 backdrop-blur-sm"
                 >
                   {tag}
-                </span>
+                </RevealItem>
               ))}
-            </div>
+            </Stagger>
           </div>
         </div>
       </div>
 
       <div className="container mx-auto px-4 max-w-4xl mt-8">
         {/* Actions */}
-        <div className="flex flex-wrap gap-4 mb-12 border-b pb-8">
+        <Reveal className="flex flex-wrap gap-4 mb-12 border-b pb-8">
           {project.project_url && (
             <a
               href={project.project_url}
@@ -99,11 +107,11 @@ export default function ProjectPageClient({ project }: ProjectPageClientProps) {
               <Github className="w-5 h-5" /> View Source Code
             </a>
           )}
-        </div>
+        </Reveal>
 
         {/* Description */}
         <div className="grid grid-cols-1 gap-12">
-          <div className="prose prose-lg dark:prose-invert max-w-none">
+          <Reveal className="prose prose-lg dark:prose-invert max-w-none" amount={0.05}>
             <h2 className="text-2xl font-bold mb-4">About the Project</h2>
             <MarkdownErrorBoundary>
               <ReactMarkdown
@@ -122,14 +130,15 @@ export default function ProjectPageClient({ project }: ProjectPageClientProps) {
                 {project.description || "No description provided."}
               </ReactMarkdown>
             </MarkdownErrorBoundary>
-          </div>
+          </Reveal>
 
           {/* Gallery (if extra images exist) */}
           {galleryImages.length > 0 && (
             <div className="space-y-6">
               <motion.h2
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
                 className="text-2xl font-bold"
               >
                 Gallery
@@ -144,11 +153,13 @@ export default function ProjectPageClient({ project }: ProjectPageClientProps) {
                     key={idx}
                     // className=" overflow-hidden shadow-sm group"
                   >
-                    <img
-                      src={img.image_url}
-                      alt={img.alt_text || `Project image ${idx + 2}`}
-                      className="w-full rounded-xl h-auto object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
+                    <ParallaxMedia className="rounded-xl">
+                      <img
+                        src={img.image_url}
+                        alt={img.alt_text || `Project image ${idx + 2}`}
+                        className="w-full rounded-xl h-auto object-cover"
+                      />
+                    </ParallaxMedia>
                   </motion.div>
                 ))}
               </div>

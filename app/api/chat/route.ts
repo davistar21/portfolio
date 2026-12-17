@@ -34,7 +34,7 @@ export async function POST(request: NextRequest) {
       : [{ role: "user", content: prompt }];
 
     const response = await groq.chat.completions.create({
-      model: options?.model || "llama-3.3-70b-versatile",
+      model: options?.model || "openai/gpt-oss-120b",
       messages: messages,
       temperature: options?.temperature ?? 0.7,
       max_tokens: options?.maxTokens ?? 4096,

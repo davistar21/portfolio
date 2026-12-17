@@ -8,40 +8,71 @@ import ThemeToggle from "@/components/ThemeToggle";
 import Header from "@/components/Header";
 import MainLayout from "@/components/MainLayout";
 import Script from "next/script";
+import { Nunito } from "next/font/google";
+import type { Metadata } from "next";
+import {
+  SITE_URL,
+  SITE_NAME,
+  SITE_TITLE,
+  SITE_DESCRIPTION,
+  OG_IMAGE,
+} from "@/lib/site";
 
-export const metadata = {
+const nunito = Nunito({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-nunito",
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
     template: "%s | Eyitayo Obembe",
-    default: "Eyitayo Obembe | Fullstack AI Engineer",
+    default: SITE_TITLE,
   },
-
-  description:
-    "Fullstack Developer & AI Engineer — Building sleek, functional experiences with Next.js, Node.js, Express.js, TypeScript, and Tailwind.",
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  creator: SITE_NAME,
   keywords: [
+    "Eyitayo Obembe",
     "Eyitayo",
+    "Software Engineer",
+    "Full-stack Developer",
     "Fullstack Developer",
+    "Full-stack Engineer",
+    "AI Engineer",
     "Frontend Developer",
     "Backend Developer",
     "Portfolio",
     "Next.js",
     "React",
+    "TypeScript",
     "Node.js",
     "Express.js",
-    "TypeScript",
-    "AWS Services",
+    "Python",
+    "FastAPI",
+    "Supabase",
+    "AWS",
   ],
+  alternates: { canonical: "/" },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large" },
+  },
   openGraph: {
-    title: "Eyitayo Obembe | Fullstack AI Engineer",
-    description:
-      "Fullstack Developer & AI Engineer — Building sleek, functional experiences with Next.js, Node.js, Express.js, TypeScript, and Tailwind.",
-    url: "https://eyitayobembe.vercel.app",
-    siteName: "Eyitayo Obembe Portfolio",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    url: SITE_URL,
+    siteName: SITE_NAME,
     images: [
       {
-        url: "https://eyitayobembe.vercel.app/og-image.png",
+        url: OG_IMAGE,
         width: 1200,
         height: 630,
-        alt: "Eyitayo Obembe - Fullstack AI Engineer",
+        alt: "Eyitayo Obembe, Software Engineer",
       },
     ],
     locale: "en_US",
@@ -49,11 +80,10 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Eyitayo Obembe | Fullstack AI Engineer",
-    description:
-      "Fullstack Developer & AI Engineer — Building sleek, functional experiences with Next.js, Node.js, Express.js, TypeScript, and Tailwind.",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
     creator: "@davistar21",
-    images: ["https://eyitayobembe.vercel.app/og-image.png"],
+    images: [OG_IMAGE],
   },
 };
 
@@ -63,7 +93,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning className={nunito.variable}>
       <head>
         <meta
           name="google-site-verification"
@@ -76,25 +106,33 @@ export default function RootLayout({
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "Person",
-              name: "Eyitayo Obembe",
-              url: "https://eyitayobembe.vercel.app",
+              name: SITE_NAME,
+              alternateName: "Eyitayo David Obembe",
+              url: SITE_URL,
+              image: `${SITE_URL}/me.png`,
               sameAs: [
-                "https://github.com/davistar21", // Update with actual
-                "https://www.linkedin.com/in/eyitayo-obembe", // Update with actual
-                "https://x.com/davistar21", // Update with actual
+                "https://github.com/davistar21",
+                "https://www.linkedin.com/in/eyitayo-obembe/",
+                "https://x.com/davistar21",
               ],
-              jobTitle: "Fullstack Developer",
-              worksFor: {
-                "@type": "Organization",
-                name: "Freelance / Open to Work",
-              },
-              description:
-                "A fullstack developer specializing in React, Next.js, Node.js, Express.js, Tailwind, and modern web experiences.",
+              jobTitle: "Software Engineer",
+              description: SITE_DESCRIPTION,
+              knowsAbout: [
+                "Software Engineering",
+                "Full-stack Development",
+                "Web Development",
+                "Artificial Intelligence",
+                "TypeScript",
+                "Next.js",
+                "React",
+                "Node.js",
+                "Python",
+              ],
             }),
           }}
         />
       </head>
-      <body>
+      <body className="font-sans antialiased">
         <MainLayout>
           <main>{children}</main>
         </MainLayout>

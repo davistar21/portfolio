@@ -1,6 +1,8 @@
 import React from "react";
 import { supabase } from "@/lib/supabase";
 import { Metadata } from "next";
+import { OG_IMAGE } from "@/lib/site";
+import { previewFromMarkdown } from "@/lib/plainText";
 import ProjectPageClient from "@/components/projects/ProjectPageClient";
 import { Database } from "@/types/supabase";
 import Link from "next/link";
@@ -87,16 +89,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const coverImage =
     images.length > 0
       ? images[0].image_url
-      : "https://eyitayobembe.vercel.app/og-image.png"; // Fallback
+      : project.image_url || OG_IMAGE;
+  const description =
+    previewFromMarkdown(project.description, 160) ||
+    `${project.title}, a project by Eyitayo Obembe, software engineer.`;
 
   return {
     title: `${project.title} | Projects`,
-    description:
-      project.description?.slice(0, 160) ||
-      "View this project in my portfolio.",
+    description,
+    alternates: { canonical: `/projects/${project.slug || slug}` },
     openGraph: {
       title: project.title,
-      description: project.description?.slice(0, 160) || "",
+      description,
       type: "article", // or 'website'
       images: [
         {
@@ -110,7 +114,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     twitter: {
       card: "summary_large_image",
       title: project.title,
-      description: project.description?.slice(0, 160) || "",
+      description,
       images: [coverImage],
     },
   };

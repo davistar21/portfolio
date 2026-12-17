@@ -50,7 +50,7 @@ const BlogPreview = ({ initialPosts }: BlogPreviewProps) => {
         </h2>
 
         <Link
-          href="/blog"
+          href="/writing"
           className="group flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-primary transition-colors"
         >
           View All{" "}

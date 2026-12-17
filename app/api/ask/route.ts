@@ -8,6 +8,9 @@ import {
   buildSystemPrompt,
 } from "@/lib/getPortfolioContext";
 
+// llama-3.3-70b-versatile was retired by Groq; gpt-oss-120b is its replacement.
+const GROQ_MODEL = "openai/gpt-oss-120b";
+
 const groq = new Groq({
   apiKey: process.env.GROQ_API_KEY,
 });
@@ -55,7 +58,13 @@ export async function POST(request: NextRequest) {
   const ip = getClientIp(request);
 
   try {
-    const { success, reset } = await ratelimit.limit(`ratelimit_ask_${ip}`);
+    // If Redis is unreachable, let the request through rather than break Ask.
+    const { success, reset } = await ratelimit
+      .limit(`ratelimit_ask_${ip}`)
+      .catch((err) => {
+        console.warn("Ask rate limit unavailable, allowing request:", err?.message ?? err);
+        return { success: true, reset: 0 };
+      });
     if (!success) {
       const retryAfter = Math.max(0, Math.ceil((reset - Date.now()) / 1000));
       return NextResponse.json(
@@ -99,10 +108,11 @@ export async function POST(request: NextRequest) {
     ];
 
     const completion = await groq.chat.completions.create({
-      model: "llama-3.3-70b-versatile",
+      model: GROQ_MODEL,
       messages,
       temperature: 0.7,
-      max_tokens: 1024,
+      max_completion_tokens: 2048,
+      reasoning_effort: "low",
     });
 
     const answer = completion.choices[0]?.message?.content?.trim() ?? "";

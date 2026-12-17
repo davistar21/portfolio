@@ -1,6 +1,7 @@
 "use client";
 import React, { useRef } from "react";
 import { Mail, Github, ArrowUpRight, Mouse } from "lucide-react";
+import { Reveal, Stagger, RevealItem } from "./motion/Reveal";
 
 export default function Footer() {
   const links: { name: string; href: string }[] = [
@@ -29,8 +30,8 @@ export default function Footer() {
   ];
   return (
     <footer id="connect" className="pt-8 mt-8 space-y-4 px-4 md:px-8">
-      <h1 className="text-lg font-semibold">Connect</h1>
-      <p className="text-muted-foreground">
+      <Reveal as="h1" kind="blur" className="text-lg font-semibold">Connect</Reveal>
+      <Reveal as="p" delay={0.08} className="text-muted-foreground">
         Feel free to contact me at{" "}
         <a
           href="mailto:eyitayobembe@gmail.com"
@@ -38,27 +39,30 @@ export default function Footer() {
         >
           eyitayobembe@gmail.com
         </a>
-      </p>
-      <div className="flex flex-wrap gap-2 md:gap-4 mb-16">
+      </Reveal>
+      <Stagger className="flex flex-wrap gap-2 md:gap-4 mb-16" gap={0.06}>
         {links.map((link) => (
+          <RevealItem as="span" kind="scale" key={link.name}>
           <a
-            key={link.name}
-            href={link.href}
+              href={link.href}
             target="_blank"
             rel="noopener noreferrer"
           >
-            <MouseFollowButton className="items-center  flex gap-[2px] bg-gray-200 dark:bg-gray-800 shadow-md rounded-full px-2 md:px-3 py-[6px] text-sm text-gray-800 dark:text-gray-400  dark:hover:bg-gray-700/90  hover:bg-gray-300/90 transition-colors">
+            <MouseFollowButton className="items-center  flex gap-[2px] bg-muted shadow-md rounded-full px-2 md:px-3 py-[6px] text-sm text-foreground/80  hover:bg-accent transition-colors">
               {link.name} <ArrowUpRight size={16} className="rotate-5" />
             </MouseFollowButton>
           </a>
+          </RevealItem>
         ))}
-      </div>
-      <ContactForm />
-      <div className="text-sm text-muted-foreground mt-4 border-t pt-4 pb-6 text-center flex gap-4 justify-around items-center">
+      </Stagger>
+      <Reveal amount={0.1}>
+        <ContactForm />
+      </Reveal>
+      <Reveal kind="fade" className="text-sm text-muted-foreground mt-4 border-t pt-4 pb-6 text-center flex gap-4 justify-around items-center">
         <div>
           &copy; {new Date().getFullYear()} Obembe Eyitayo. All rights reserved.
         </div>
-      </div>
+      </Reveal>
     </footer>
   );
 }

@@ -16,7 +16,7 @@ const Logo = () => {
       >
         {/* Bouncing Ball */}
         <motion.div
-          className="absolute w-2 h-2 rounded-full bg-gradient-to-r from-blue-400 to-green-400 shadow-[0_0_8px_rgba(56,189,248,0.8)] z-10"
+          className="absolute w-2 h-2 rounded-full bg-foreground shadow-[0_0_8px_rgba(237,236,230,0.5)] z-10"
           initial={{ x: 0, y: -20, opacity: 0 }}
           animate={{
             x: ["0%", "1000%", "0%"], // Loop back and forth or reset? User said "continuously bounces... from left to right". Usually implies loop.
@@ -104,11 +104,11 @@ const Letter = ({
         display: "inline-block",
       }}
     >
-      <span className="absolute inset-0 bg-gradient-to-r from-blue-500 via-teal-400 to-green-500 bg-[length:200%_auto] bg-clip-text text-transparent animate-gradient-fast opacity-0 select-none pointer-events-none" />
+      <span className="absolute inset-0 bg-gradient-to-r from-foreground via-muted-foreground to-foreground bg-[length:200%_auto] bg-clip-text text-transparent animate-gradient-fast opacity-0 select-none pointer-events-none" />
 
       {/* Main Text with Subtle Gradient */}
       <motion.span
-        className="bg-clip-text text-transparent bg-gradient-to-br from-blue-600 via-teal-500 to-green-500"
+        className="bg-clip-text text-transparent bg-gradient-to-br from-foreground to-muted-foreground"
         animate={{
           backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"],
           filter: [

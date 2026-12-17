@@ -1,7 +1,16 @@
 import React from "react";
+import type { Metadata } from "next";
+import { Reveal } from "@/components/motion/Reveal";
 import BlogGrid from "@/components/blog/BlogGrid";
 import { supabase } from "@/lib/supabase";
 import { Database } from "@/types/supabase";
+
+export const metadata: Metadata = {
+  title: "Writing",
+  description:
+    "Writing by Eyitayo Obembe, software engineer: notes on code, building products and hackathons.",
+  alternates: { canonical: "/writing" },
+};
 
 export const revalidate = 60; // ISR: Revalidate every 60 seconds
 
@@ -31,12 +40,12 @@ export default async function BlogPage() {
   return (
     <div className="container px-4 py-14 min-h-screen">
       <div className="mb-12">
-        <h1 className="text-4xl md:text-5xl font-bold pb-4 mb-4 bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary">
+        <Reveal as="h1" kind="blur" className="text-4xl md:text-5xl font-bold pb-4 mb-4 bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary">
           Thoughts & Stories
-        </h1>
-        <p className="text-lg text-muted-foreground max-w-2xl">
+        </Reveal>
+        <Reveal as="p" delay={0.12} className="text-lg text-muted-foreground max-w-2xl">
           Exploring code, design, and the journey of building products.
-        </p>
+        </Reveal>
       </div>
 
       {/* 

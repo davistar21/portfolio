@@ -159,8 +159,19 @@ function AssistantBubble({
   );
 }
 
-export function Ask({ className = "" }: { className?: string }) {
-  const [isExpanded, setIsExpanded] = useState(false);
+export function Ask({
+  className = "",
+  suggestions = [],
+  defaultExpanded = false,
+}: {
+  className?: string;
+  /** Questions shown as one-tap chips in the empty state */
+  suggestions?: string[];
+  /** Start open (no autofocus on load) */
+  defaultExpanded?: boolean;
+}) {
+  const [isExpanded, setIsExpanded] = useState(defaultExpanded);
+  const userOpened = useRef(false);
   const [isLoading, setIsLoading] = useState(false);
   const [input, setInput] = useState("");
   const [messages, setMessages] = useState<ChatMessage[]>([]);
@@ -196,7 +207,7 @@ export function Ask({ className = "" }: { className?: string }) {
 
   // Focus input when expanded
   useEffect(() => {
-    if (isExpanded && inputRef.current) {
+    if (isExpanded && userOpened.current && inputRef.current) {
       inputRef.current.focus();
     }
   }, [isExpanded]);
@@ -207,12 +218,13 @@ export function Ask({ className = "" }: { className?: string }) {
     setFreshTimestamp(null);
   };
 
-  const handleSubmit = async () => {
-    if (!input.trim() || isLoading) return;
+  const handleSubmit = async (override?: string) => {
+    const text = (override ?? input).trim();
+    if (!text || isLoading) return;
 
     const userMessage: ChatMessage = {
       role: "user",
-      content: input.trim(),
+      content: text,
       timestamp: Date.now(),
     };
 
@@ -308,7 +320,10 @@ export function Ask({ className = "" }: { className?: string }) {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              onClick={() => setIsExpanded(true)}
+              onClick={() => {
+                userOpened.current = true;
+                setIsExpanded(true);
+              }}
               className="flex items-center gap-3 px-5 py-4 w-full hover:bg-primary/5 transition-colors group"
             >
               <motion.div
@@ -385,10 +400,29 @@ export function Ask({ className = "" }: { className?: string }) {
                     <p className="mb-2">
                       👋 Hi! Ask me anything about Eyitayo.
                     </p>
-                    <p className="text-xs">
-                      Try: &quot;What projects has he built?&quot; or &quot;What
-                      are his skills?&quot;
-                    </p>
+                    {suggestions.length > 0 ? (
+                      <div className="mt-4 flex flex-wrap justify-center gap-2">
+                        {suggestions.map((q, i) => (
+                          <motion.button
+                            key={q}
+                            type="button"
+                            initial={{ opacity: 0, y: 8 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ delay: 0.1 + i * 0.08 }}
+                            onClick={() => handleSubmit(q)}
+                            className="min-h-9 rounded-full border border-input px-3.5 text-sm text-foreground/85 transition-colors hover:bg-muted"
+                          >
+                            {q}
+                          </motion.button>
+                        ))}
+                      </div>
+                    ) : (
+                      <p className="text-xs">
+                        Try: &quot;What projects has he built?&quot; or &quot;What
+                        are his skills?&quot;
+                      </p>
+                    )}
                   </div>
                 ) : (
                   <>
@@ -396,7 +430,7 @@ export function Ask({ className = "" }: { className?: string }) {
                       msg.role === "user" ? (
                         <div
                           key={idx}
-                          className="text-sm leading-relaxed p-3 rounded-xl w-fit max-w-[85%] ml-auto bg-muted/80 text-white whitespace-pre-wrap"
+                          className="text-sm leading-relaxed p-3 rounded-xl w-fit max-w-[85%] ml-auto bg-muted text-foreground whitespace-pre-wrap"
                         >
                           {msg.content}
                         </div>
@@ -427,7 +461,7 @@ export function Ask({ className = "" }: { className?: string }) {
                 />
                 <Button
                   size="sm"
-                  onClick={handleSubmit}
+                  onClick={() => handleSubmit()}
                   disabled={!input.trim() || isLoading}
                   className="shrink-0 rounded-full w-8 h-8 p-0 bg-primary hover:bg-primary/90"
                 >
