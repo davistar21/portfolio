@@ -58,6 +58,7 @@ export default function HomeView({ data }: { data: HomeData }) {
             <RevealItem as="div" kind="up" className="flex-1 md:flex-none">
               <a
                 href="/resume"
+                data-track="download_cv"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-primary px-5 text-[15px] font-bold text-primary-foreground transition-transform active:scale-95"
@@ -68,6 +69,7 @@ export default function HomeView({ data }: { data: HomeData }) {
             <RevealItem as="div" kind="up" className="flex-1 md:flex-none">
               <a
                 href="#connect"
+                data-track="say_hello"
                 className="flex min-h-12 items-center justify-center rounded-full border border-input px-6 text-[15px] font-semibold transition-colors hover:bg-muted"
               >
                 Say hello

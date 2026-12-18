@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { MouseFollowButton } from "./Footer";
 import { ArrowUpRight, Send } from "lucide-react";
 import { toast } from "sonner";
+import { track } from "@/lib/analytics";
 export default function ContactForm() {
   const [loading, setLoading] = useState(false);
 
@@ -36,6 +37,7 @@ export default function ContactForm() {
       }
 
       toast.success("Message sent successfully!");
+      track("contact_sent");
       form.reset();
     } catch (err) {
       console.error(err);

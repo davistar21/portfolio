@@ -14,6 +14,7 @@ import SocialsManager from "@/components/admin/SocialsManager";
 import BlogManager from "@/components/admin/BlogManager";
 import CommentsManager from "@/components/admin/CommentsManager";
 import UrlShortener from "@/components/admin/UrlShortener";
+import AnalyticsManager from "@/components/admin/AnalyticsManager";
 import AcademicsManager from "@/components/admin/academics/AcademicsManager";
 import {
   User,
@@ -32,6 +33,7 @@ import {
   X,
   Home,
   BarChart3,
+  LineChart,
 } from "lucide-react";
 
 import { Session } from "@supabase/supabase-js";
@@ -179,6 +181,7 @@ export default function AdminPage() {
   }
 
   const tabs = [
+    { id: "analytics", label: "Analytics", icon: LineChart },
     { id: "bio", label: "Bio", icon: User },
     { id: "projects", label: "Projects", icon: Briefcase },
     { id: "skills", label: "Skills", icon: Code },
@@ -278,6 +281,7 @@ export default function AdminPage() {
 
       <AnimatePresence mode="wait">
         <main className="flex-1 min-w-0">
+          {activeTab === "analytics" && <AnalyticsManager />}
           {activeTab === "shortener" && <UrlShortener />}
           {activeTab === "bio" && <BioManager />}
           {activeTab === "projects" && <ProjectsManager />}
