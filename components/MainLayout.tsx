@@ -9,6 +9,7 @@ import ScrollToTop from "./ScrollToTop";
 import { cn } from "@/lib/utils";
 import { CursorLight } from "./CursorLight";
 import ScrollProgressBar from "./about/ScrollProgressBar";
+import SiteAnalytics from "./SiteAnalytics";
 
 const MainLayout = ({ children }: { children: React.ReactNode }) => {
   const pathname = usePathname();
@@ -31,6 +32,7 @@ const MainLayout = ({ children }: { children: React.ReactNode }) => {
         </main>
         {!isAdminRoute && <Footer />}
       </div>
+      <SiteAnalytics />
       <ScrollToTop />
       <CustomToaster />
     </Providers>

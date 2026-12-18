@@ -96,6 +96,8 @@ export default function ProjectPageClient({ project }: ProjectPageClientProps) {
           {project.project_url && (
             <a
               href={project.project_url}
+              data-track="project_live"
+              data-track-label={project.title}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-2 px-6 py-3 bg-primary text-primary-foreground rounded-lg font-medium hover:bg-primary/90 transition-transform hover:-translate-y-0.5"
@@ -106,6 +108,8 @@ export default function ProjectPageClient({ project }: ProjectPageClientProps) {
           {project.github_url && (
             <a
               href={project.github_url}
+              data-track="project_source"
+              data-track-label={project.title}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-2 px-6 py-3 border bg-card hover:bg-muted rounded-lg font-medium transition-transform hover:-translate-y-0.5"

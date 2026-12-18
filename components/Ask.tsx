@@ -18,6 +18,7 @@ import {
   animate,
 } from "framer-motion";
 import { Send, Loader2, X, Sparkles, Trash2 } from "lucide-react";
+import { track } from "@/lib/analytics";
 import ReactMarkdown, { Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
 import Link from "next/link";
@@ -227,6 +228,10 @@ export function Ask({
       content: text,
       timestamp: Date.now(),
     };
+
+    // Suggested questions are recorded by name; typed questions only as "typed"
+    // so nothing a visitor writes ends up in analytics.
+    track("ask_question", override ? override : "typed");
 
     const updatedMessages = [...messages, userMessage];
     saveMessages(updatedMessages);

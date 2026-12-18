@@ -45,6 +45,8 @@ export default function Footer() {
           <RevealItem as="span" kind="scale" key={link.name}>
           <a
               href={link.href}
+              data-track="social"
+              data-track-label={link.name}
             target="_blank"
             rel="noopener noreferrer"
           >
