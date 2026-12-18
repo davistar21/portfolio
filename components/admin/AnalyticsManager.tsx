@@ -194,13 +194,21 @@ function BarList({
   );
 }
 
-function ChartTooltip({ active, payload, label, unit, labelFormat }: any) {
+type ChartTooltipProps<L> = {
+  active?: boolean;
+  payload?: { value?: number | string }[];
+  label?: L;
+  unit: string;
+  labelFormat?: (label: L) => string;
+};
+
+function ChartTooltip<L extends string | number>({ active, payload, label, unit, labelFormat }: ChartTooltipProps<L>) {
   if (!active || !payload?.length) return null;
   return (
     <div className="rounded-lg border bg-background px-3 py-2 text-xs shadow-md">
-      <p className="text-muted-foreground">{labelFormat ? labelFormat(label) : label}</p>
+      <p className="text-muted-foreground">{labelFormat && label != null ? labelFormat(label) : label}</p>
       <p className="font-semibold tabular-nums">
-        {fmt(payload[0].value)} {unit}
+        {fmt(Number(payload[0].value ?? 0))} {unit}
       </p>
     </div>
   );
