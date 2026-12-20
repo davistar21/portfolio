@@ -64,6 +64,7 @@ const EVENT_NAMES: Record<string, string> = {
   ask_question: "Asked a question",
   email_link: "Email link",
   outbound: "Outbound link",
+  bug_caught: "Won the 404 bug game",
 };
 
 const regionNames =
