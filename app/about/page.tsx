@@ -1,4 +1,6 @@
+import type { Metadata } from "next";
 import { supabase } from "@/lib/supabase";
+import { shareMeta } from "@/lib/site";
 import { Database } from "@/types/supabase";
 import AboutView from "@/components/about/AboutView";
 
@@ -6,11 +8,19 @@ type Bio = Database["public"]["Tables"]["bio"]["Row"];
 type Experience = Database["public"]["Tables"]["experience"]["Row"];
 type Education = Database["public"]["Tables"]["education"]["Row"];
 
-export const metadata = {
+const description =
+  "About Eyitayo Obembe, software engineer: background, timeline of work, volunteering and hackathon wins, and the tools he builds with.";
+
+export const metadata: Metadata = {
   title: "About",
-  description:
-    "About Eyitayo Obembe, software engineer: background, timeline of work, volunteering and hackathon wins, and the tools he builds with.",
+  description,
   alternates: { canonical: "/about" },
+  ...shareMeta({
+    path: "/about",
+    title: "About | Eyitayo Obembe",
+    description,
+    alt: "About Eyitayo Obembe",
+  }),
 };
 
 export const revalidate = 60;

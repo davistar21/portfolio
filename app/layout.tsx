@@ -15,7 +15,7 @@ import {
   SITE_NAME,
   SITE_TITLE,
   SITE_DESCRIPTION,
-  OG_IMAGE,
+  shareMeta,
 } from "@/lib/site";
 
 const nunito = Nunito({
@@ -62,29 +62,12 @@ export const metadata: Metadata = {
     follow: true,
     googleBot: { index: true, follow: true, "max-image-preview": "large" },
   },
-  openGraph: {
+  ...shareMeta({
+    path: "/",
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
-    url: SITE_URL,
-    siteName: SITE_NAME,
-    images: [
-      {
-        url: OG_IMAGE,
-        width: 1200,
-        height: 630,
-        alt: "Eyitayo Obembe, Software Engineer",
-      },
-    ],
-    locale: "en_US",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: SITE_TITLE,
-    description: SITE_DESCRIPTION,
-    creator: "@davistar21",
-    images: [OG_IMAGE],
-  },
+    alt: "Eyitayo Obembe, Software Engineer",
+  }),
 };
 
 export default function RootLayout({

@@ -3,13 +3,22 @@ import type { Metadata } from "next";
 import { Reveal } from "@/components/motion/Reveal";
 import Projects from "@/components/projects/Projects";
 import { supabase } from "@/lib/supabase";
+import { shareMeta } from "@/lib/site";
 import { Database } from "@/types/supabase";
+
+const description =
+  "Software projects by Eyitayo Obembe: full-stack web apps, AI tools and hackathon builds, with write-ups, live links and source code.";
 
 export const metadata: Metadata = {
   title: "Projects",
-  description:
-    "Software projects by Eyitayo Obembe: full-stack web apps, AI tools and hackathon builds, with write-ups, live links and source code.",
+  description,
   alternates: { canonical: "/projects" },
+  ...shareMeta({
+    path: "/projects",
+    title: "Projects | Eyitayo Obembe",
+    description,
+    alt: "Projects by Eyitayo Obembe",
+  }),
 };
 
 export const revalidate = 60; // ISR: Revalidate every 60 seconds
