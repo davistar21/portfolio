@@ -5,7 +5,8 @@ export default function robots(): MetadataRoute.Robots {
   return {
     rules: {
       userAgent: "*",
-      allow: "/",
+      // /api/og stays open so X, LinkedIn and others can fetch share images.
+      allow: ["/", "/api/og"],
       // Admin, API routes and short links are not pages to index.
       disallow: ["/admin", "/api/", "/u/", "/private"],
     },
