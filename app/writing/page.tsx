@@ -3,13 +3,22 @@ import type { Metadata } from "next";
 import { Reveal } from "@/components/motion/Reveal";
 import BlogGrid from "@/components/blog/BlogGrid";
 import { supabase } from "@/lib/supabase";
+import { shareMeta } from "@/lib/site";
 import { Database } from "@/types/supabase";
+
+const description =
+  "Writing by Eyitayo Obembe, software engineer: notes on code, building products and hackathons.";
 
 export const metadata: Metadata = {
   title: "Writing",
-  description:
-    "Writing by Eyitayo Obembe, software engineer: notes on code, building products and hackathons.",
+  description,
   alternates: { canonical: "/writing" },
+  ...shareMeta({
+    path: "/writing",
+    title: "Writing | Eyitayo Obembe",
+    description,
+    alt: "Writing by Eyitayo Obembe",
+  }),
 };
 
 export const revalidate = 60; // ISR: Revalidate every 60 seconds

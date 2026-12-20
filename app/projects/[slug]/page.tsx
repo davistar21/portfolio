@@ -1,7 +1,7 @@
 import React from "react";
 import { supabase } from "@/lib/supabase";
 import { Metadata } from "next";
-import { OG_IMAGE } from "@/lib/site";
+import { shareMeta } from "@/lib/site";
 import { previewFromMarkdown } from "@/lib/plainText";
 import ProjectPageClient from "@/components/projects/ProjectPageClient";
 import { Database } from "@/types/supabase";
@@ -82,41 +82,22 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     };
   }
 
-  const images =
-    project.project_images && project.project_images.length > 0
-      ? project.project_images.sort((a, b) => a.order_index - b.order_index)
-      : [];
-  const coverImage =
-    images.length > 0
-      ? images[0].image_url
-      : project.image_url || OG_IMAGE;
   const description =
     previewFromMarkdown(project.description, 160) ||
     `${project.title}, a project by Eyitayo Obembe, software engineer.`;
+  const path = `/projects/${project.slug || slug}`;
 
   return {
     title: `${project.title} | Projects`,
     description,
-    alternates: { canonical: `/projects/${project.slug || slug}` },
-    openGraph: {
+    alternates: { canonical: path },
+    ...shareMeta({
+      path,
       title: project.title,
       description,
-      type: "article", // or 'website'
-      images: [
-        {
-          url: coverImage,
-          width: 1200,
-          height: 630,
-          alt: project.title,
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: project.title,
-      description,
-      images: [coverImage],
-    },
+      alt: `${project.title}, a project by Eyitayo Obembe`,
+      type: "article",
+    }),
   };
 }
 
