@@ -6,6 +6,7 @@ import { previewFromMarkdown } from "@/lib/plainText";
 import ProjectPageClient from "@/components/projects/ProjectPageClient";
 import { Database } from "@/types/supabase";
 import Link from "next/link";
+import { neighbours } from "@/components/PrevNextNav";
 
 export const revalidate = 60; // Revalidate every 60 seconds
 
@@ -121,5 +122,12 @@ export default async function ProjectPage({ params }: Props) {
     );
   }
 
-  return <ProjectPageClient project={project} />;
+  // Same order as the Projects page.
+  const { data: list } = await supabase
+    .from("projects")
+    .select("slug, title")
+    .order("order_index", { ascending: true });
+  const { prev, next } = neighbours(list ?? [], project.slug ?? slug, "/projects");
+
+  return <ProjectPageClient project={project} prev={prev} next={next} />;
 }

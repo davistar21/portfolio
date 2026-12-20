@@ -7,6 +7,7 @@ import remarkGfm from "remark-gfm";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { Database } from "@/types/supabase";
+import PrevNextNav, { type NavItem } from "@/components/PrevNextNav";
 import MarkdownImage from "@/components/blog/MarkdownImage";
 import { Reveal } from "@/components/motion/Reveal";
 import { ParallaxMedia } from "@/components/motion/ScrollMotion";
@@ -18,9 +19,11 @@ type BlogPost = Database["public"]["Tables"]["blog_posts"]["Row"] & {
 
 interface BlogPostClientProps {
   post: BlogPost | null;
+  prev?: NavItem | null;
+  next?: NavItem | null;
 }
 
-export default function BlogPostClient({ post }: BlogPostClientProps) {
+export default function BlogPostClient({ post, prev = null, next = null }: BlogPostClientProps) {
   if (!post) {
     return (
       <div className="flex flex-col items-center justify-center min-h-[60vh] gap-4">
@@ -131,6 +134,8 @@ export default function BlogPostClient({ post }: BlogPostClientProps) {
             </ReactMarkdown>
           </MarkdownErrorBoundary>
         </div>
+
+        <PrevNextNav prev={prev} next={next} label="More writing" />
       </motion.article>
     </div>
   );

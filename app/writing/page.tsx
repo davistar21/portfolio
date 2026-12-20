@@ -49,7 +49,7 @@ export default async function BlogPage() {
   return (
     <div className="container px-4 py-14 min-h-screen">
       <div className="mb-12">
-        <Reveal as="h1" kind="blur" className="text-4xl md:text-5xl font-bold pb-4 mb-4 bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary">
+        <Reveal as="h1" kind="blur" className="text-4xl md:text-5xl font-bold pb-4 mb-4 text-foreground">
           Thoughts & Stories
         </Reveal>
         <Reveal as="p" delay={0.12} className="text-lg text-muted-foreground max-w-2xl">
