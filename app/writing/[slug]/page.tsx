@@ -4,6 +4,7 @@ import BlogPostClient from "@/components/blog/BlogPostClient";
 import { Metadata } from "next";
 import { shareMeta } from "@/lib/site";
 import { previewFromMarkdown } from "@/lib/plainText";
+import { neighbours } from "@/components/PrevNextNav";
 
 export const revalidate = 60; // Revalidate every 60 seconds
 
@@ -54,5 +55,14 @@ export default async function BlogPostPage({ params }: Props) {
     .eq("slug", slug)
     .single();
 
-  return <BlogPostClient post={post} />;
+  // Same order as the Writing page: published posts, newest first.
+  const { data: list } = await supabase
+    .from("blog_posts")
+    .select("slug, title")
+    .eq("is_active", true)
+    .not("published_at", "is", null)
+    .order("published_at", { ascending: false });
+  const { prev, next } = neighbours(list ?? [], slug, "/writing");
+
+  return <BlogPostClient post={post} prev={prev} next={next} />;
 }

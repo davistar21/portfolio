@@ -11,6 +11,7 @@ import { ParallaxMedia } from "@/components/motion/ScrollMotion";
 import MarkdownErrorBoundary from "@/components/MarkdownErrorBoundary";
 import ImageLightbox from "@/components/projects/ImageLightbox";
 import { Database } from "@/types/supabase";
+import PrevNextNav, { type NavItem } from "@/components/PrevNextNav";
 
 type Project = Database["public"]["Tables"]["projects"]["Row"] & {
   project_images?: Database["public"]["Tables"]["project_images"]["Row"][];
@@ -18,9 +19,11 @@ type Project = Database["public"]["Tables"]["projects"]["Row"] & {
 
 interface ProjectPageClientProps {
   project: Project;
+  prev?: NavItem | null;
+  next?: NavItem | null;
 }
 
-export default function ProjectPageClient({ project }: ProjectPageClientProps) {
+export default function ProjectPageClient({ project, prev = null, next = null }: ProjectPageClientProps) {
   // Use the sorted images
   const images =
     project.project_images?.sort((a, b) => a.order_index - b.order_index) || [];
@@ -180,6 +183,8 @@ export default function ProjectPageClient({ project }: ProjectPageClientProps) {
               </div>
             </div>
           )}
+
+          <PrevNextNav prev={prev} next={next} label="More projects" />
         </div>
       </div>
 
