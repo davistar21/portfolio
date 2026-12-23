@@ -15,29 +15,29 @@ export default function PrevNextNav({
 }) {
   if (!prev && !next) return null;
   return (
-    <nav aria-label={label} className="mt-16 grid gap-3 border-t border-border pt-8 sm:grid-cols-2">
+    <nav aria-label={label} className="mt-16 grid grid-cols-2 gap-3 border-t border-border pt-8">
       {prev ? (
         <Link
           href={prev.href}
-          className="group flex items-center gap-3 rounded-xl border border-border bg-card p-4 transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="group flex items-center gap-2 rounded-xl border border-border bg-card p-3 sm:gap-3 sm:p-4 transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           <ArrowLeft className="h-5 w-5 shrink-0 text-muted-foreground transition-transform group-hover:-translate-x-1 motion-reduce:transition-none" aria-hidden="true" />
           <span className="min-w-0">
             <span className="block text-sm text-muted-foreground">Previous</span>
-            <span className="block truncate font-semibold">{prev.title}</span>
+            <span className="block break-words font-semibold">{prev.title}</span>
           </span>
         </Link>
       ) : (
-        <span className="hidden sm:block" />
+        <span />
       )}
       {next && (
         <Link
           href={next.href}
-          className="group flex items-center justify-end gap-3 rounded-xl border border-border bg-card p-4 text-right transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="group flex items-center justify-end gap-2 rounded-xl border border-border bg-card p-3 sm:gap-3 sm:p-4 text-right transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           <span className="min-w-0">
             <span className="block text-sm text-muted-foreground">Next</span>
-            <span className="block truncate font-semibold">{next.title}</span>
+            <span className="block break-words font-semibold">{next.title}</span>
           </span>
           <ArrowRight className="h-5 w-5 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden="true" />
         </Link>
