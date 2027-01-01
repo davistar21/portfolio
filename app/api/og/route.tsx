@@ -66,10 +66,17 @@ function size(buf: Buffer): { w: number; h: number } | null {
   return null;
 }
 
-async function picture(url: string | null | undefined): Promise<Picture | null> {
+// At build time nobody is waiting and many pictures download at once, so allow
+// longer and try again: a miss here would be saved as a card without its picture.
+const BUILDING = process.env.NEXT_PHASE === "phase-production-build";
+
+async function picture(
+  url: string | null | undefined,
+  tries = BUILDING ? 2 : 1,
+): Promise<Picture | null> {
   if (!url) return null;
   try {
-    const res = await fetch(url, { signal: AbortSignal.timeout(5000) });
+    const res = await fetch(url, { signal: AbortSignal.timeout(BUILDING ? 25000 : 5000) });
     if (!res.ok) return null;
     const buf = Buffer.from(await res.arrayBuffer());
     const dims = size(buf);
@@ -77,6 +84,8 @@ async function picture(url: string | null | undefined): Promise<Picture | null> 
     const type = buf[0] === 0x89 ? "image/png" : "image/jpeg";
     return { src: `data:${type};base64,${buf.toString("base64")}`, tall: dims.h > dims.w };
   } catch {
+    if (tries > 1) return picture(url, tries - 1);
+    console.error("Share image: could not load", url);
     return null;
   }
 }
