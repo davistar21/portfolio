@@ -6,9 +6,9 @@ export const SITE_DESCRIPTION =
   "Eyitayo Obembe is a software engineer building full-stack web apps and AI products with TypeScript, Next.js, React, Node.js and Python.";
 export const OG_IMAGE = `${SITE_URL}/og-image.png`;
 
-/** The generated share image for a route (see app/api/og/route.tsx). */
+/** The generated share image for a route (see app/og/[...path]/route.ts). */
 export function ogImage(path: string) {
-  return `${SITE_URL}/api/og?path=${encodeURIComponent(path)}`;
+  return `${SITE_URL}/og${path === "/" ? "/home" : path}.png`;
 }
 
 /** openGraph + twitter metadata for a page, with its generated share image. */
